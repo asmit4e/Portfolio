@@ -101,8 +101,8 @@
                             <div class="font-mono text-[11px] text-slate-400 uppercase">Relocation Ready</div>
                         </div>
                         <div class="neo-card p-3.5 rounded-xl">
-                            <div class="font-display text-2xl font-bold text-emerald-400">70B</div>
-                            <div class="font-mono text-[11px] text-slate-400 uppercase">NIM AI Live</div>
+                            <div class="font-display text-2xl font-bold text-emerald-400">30B</div>
+                            <div class="font-mono text-[11px] text-slate-400 uppercase">Nemotron AI Live</div>
                         </div>
                     </div>
 
@@ -410,7 +410,7 @@
                     <span class="font-mono text-xs text-emerald-400 tracking-widest uppercase">04 // Live Inference Engine</span>
                     <h2 class="font-display text-3xl md:text-4xl font-bold text-white mt-1">NVIDIA NIM Recruiter Assistant</h2>
                     <p class="text-slate-400 text-sm mt-2">
-                        Running <span class="text-emerald-400 font-mono">meta/llama-3.3-70b-instruct</span> via edge proxy. Ask anything about Asmit's architecture, stack, or EU relocation readiness.
+                        Running <span class="text-emerald-400 font-mono">nvidia/nemotron-3-nano-omni-30b-a3b-reasoning</span> via edge proxy. Ask anything about Asmit's architecture, stack, or EU relocation readiness.
                     </p>
                 </div>
 
@@ -424,7 +424,7 @@
                             <span class="ml-2 font-mono text-xs text-slate-300">nim-agent@asmit.sys:~</span>
                         </div>
                         <div id="ai-connection-status" class="font-mono text-xs px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
-                            ● READY • LLAMA-3.3-70B
+                            ● READY • NEMOTRON-3-NANO
                         </div>
                     </div>
 
@@ -444,7 +444,7 @@
                         </button>
                     </div>
 
-                    <!-- Input Bar (button type="button" prevents page reload!) -->
+                    <!-- Input Bar -->
                     <div class="p-4 bg-[#090f1e] border-t border-white/10 flex gap-3">
                         <input type="text" id="chat-input" autocomplete="off" class="flex-grow px-4 py-3.5 rounded-xl bg-[#04070f] text-white text-sm border border-white/15 focus:outline-none focus:border-cyan-400 transition" placeholder="Type your question for Asmit's NVIDIA AI..." />
                         <button type="button" id="send-button" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 font-bold text-sm hover:brightness-110 transition flex items-center gap-2 shrink-0">
@@ -491,10 +491,10 @@
         <div id="live-clock-footer" class="max-w-7xl mx-auto px-6"></div>
     </footer>
 
-    <!-- Embedded Logic: Zero External File Path Failures -->
+    <!-- Embedded Logic -->
     <script>
         const NVIDIA_PROXY_URL = "https://square-river-9ba7.sasmit959.workers.dev";
-        const NVIDIA_MODEL = "meta/llama-3.3-70b-instruct";
+        const NVIDIA_MODEL = "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning";
 
         const SYSTEM_PROMPT = `You are the official AI Recruiter Concierge for Asmit Singh, a Software & AI Systems Engineer. Speak concisely, persuasively, and professionally to hiring managers and technical recruiters (especially in Europe and global remote teams).
 
@@ -664,7 +664,7 @@ Instructions:
         }
 
         addBubble(
-            "NVIDIA NIM Online (Llama-3.3-70B). Hello! Ask me anything about Asmit Singh's backend & full-stack engineering projects, Java/Python/TypeScript stack, or availability for European tech teams.",
+            "NVIDIA NIM Online (Nemotron-3 Nano). Hello! Ask me anything about Asmit Singh's backend & full-stack engineering projects, Java/Python/TypeScript stack, or availability for European tech teams.",
             "ai"
         );
 
@@ -703,7 +703,7 @@ Instructions:
                         messages: conversationHistory,
                         temperature: 0.2,
                         top_p: 0.7,
-                        max_tokens: 512
+                        max_tokens: 1024
                     })
                 });
 
@@ -725,10 +725,11 @@ Instructions:
                     return;
                 }
 
-                const reply = data?.choices?.[0]?.message?.content;
-                if (reply) {
-                    conversationHistory.push({ role: "assistant", content: reply });
-                    addBubble(reply, "ai");
+                const rawReply = data?.choices?.[0]?.message?.content;
+                if (rawReply) {
+                    const cleanReply = rawReply.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
+                    conversationHistory.push({ role: "assistant", content: cleanReply });
+                    addBubble(cleanReply, "ai");
                 } else {
                     addBubble("Received empty response from model. Please try asking again.", "ai");
                 }
