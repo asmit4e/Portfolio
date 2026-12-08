@@ -1,686 +1,758 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Asmit Singh - Portfolio</title>
+    <title>Asmit Singh // Full-Stack & AI Systems Engineer</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        cyber: {
+                            bg: '#030712',
+                            surface: '#0b1120',
+                            cyan: '#06b6d4',
+                            indigo: '#6366f1',
+                            nvidia: '#76b900',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap');
-        :root {
-            --primary-color: #6366f1;
-            --secondary-color: #4f46e5;
-            --bg-dark: #1f2937;
-            --text-light: #e5e7eb;
-            --card-bg: #374151;
-            --border-color: #4b5563;
-        }
-
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-light);
-            scroll-behavior: smooth;
+            background-color: #030712;
+            color: #e2e8f0;
+            overflow-x: hidden;
         }
 
-        h1, h2, h3 {
-            font-family: 'Poppins', sans-serif;
+        /* Cyber Grid Background */
+        .cyber-grid {
+            background-size: 48px 48px;
+            background-image: 
+                linear-gradient(to right, rgba(6, 182, 212, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(6, 182, 212, 0.05) 1px, transparent 1px);
         }
 
-        .nav-link {
-            transition: color 0.3s ease, transform 0.3s ease;
+        /* Glassmorphism Panels */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(148, 163, 184, 0.12);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
         }
-        .nav-link:hover {
-            color: var(--primary-color);
-            transform: translateY(-2px);
-        }
-
-        .social-link {
-            transition: transform 0.3s ease, color 0.3s ease;
-        }
-        .social-link:hover {
-            transform: translateY(-3px) scale(1.1);
-            color: var(--primary-color);
+        .glass-panel:hover {
+            border-color: rgba(6, 182, 212, 0.45);
+            box-shadow: 0 0 28px -6px rgba(6, 182, 212, 0.22);
         }
 
-        .card {
-            background-color: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #34d399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        /* AI Tech Background for Hero Section */
-        #home {
-            background-color: var(--bg-dark);
-            background-image: radial-gradient(circle, var(--primary-color) 1px, transparent 1px), radial-gradient(circle, var(--primary-color) 1px, transparent 1px);
-            background-size: 40px 40px;
-            background-position: 0 0, 20px 20px;
-            animation: pulse-grid 20s infinite linear;
-        }
-
-        @keyframes pulse-grid {
-            0% { background-position: 0 0, 20px 20px; }
-            100% { background-position: 40px 40px, 60px 60px; }
-        }
-
-        /* Chat UI styling */
-        #chat-container {
-            height: 400px;
-            overflow-y: auto;
-            border: 1px solid var(--border-color);
-            background-color: var(--bg-dark);
-            border-radius: 12px;
-            padding: 1rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-        .chat-message {
-            max-width: 80%;
-            padding: 0.75rem 1rem;
-            border-radius: 1.25rem;
-            word-wrap: break-word;
-        }
-        .user-message {
-            background-color: var(--primary-color);
-            align-self: flex-end;
-            border-bottom-right-radius: 0;
-        }
-        .ai-message {
-            background-color: var(--card-bg);
-            align-self: flex-start;
-            border: 1px solid var(--border-color);
-            border-bottom-left-radius: 0;
-        }
-        
-        /* New Skill Bar Styles */
-        .skill-bar-container {
-            width: 100%;
-            background-color: #4b5563;
+        /* Skill Bar Glow */
+        .skill-track {
+            background: rgba(30, 41, 59, 0.8);
             border-radius: 999px;
-            height: 8px;
+            height: 6px;
             overflow: hidden;
         }
-        .skill-bar {
-            background-color: var(--primary-color);
+        .skill-fill {
             height: 100%;
+            width: 0%;
             border-radius: 999px;
-            width: 0;
-            transition: width 1s ease-in-out;
+            background: linear-gradient(90deg, #06b6d4, #6366f1);
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.6);
+            transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Custom Scrollbar for AI Terminal */
+        #chat-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        #chat-container::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.4);
+        }
+        #chat-container::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.4);
+            border-radius: 999px;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.45; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.04); }
+        }
+        .orb-glow {
+            animation: pulseGlow 6s ease-in-out infinite;
         }
     </style>
 </head>
-<body class="text-gray-200">
+<body class="cyber-grid selection:bg-cyan-500/30 selection:text-cyan-200">
 
-    <header class="bg-gray-800 shadow-lg fixed top-0 w-full z-50">
-        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#home" class="text-2xl font-bold text-gray-100">ASMIT SINGH</a>
-            <div class="hidden md:flex space-x-8">
-                <a href="#about" class="nav-link text-gray-400 hover:text-indigo-400">About</a>
-                <a href="#skills" class="nav-link text-gray-400 hover:text-indigo-400">Skills</a>
-                <a href="#projects" class="nav-link text-gray-400 hover:text-indigo-400">Projects</a>
-                <a href="#exploring-journey" class="nav-link text-gray-400 hover:text-indigo-400">Journey</a>
-                <a href="#cv" class="nav-link text-gray-400 hover:text-indigo-400">CV</a>
-                <a href="#ai-assistant" class="nav-link text-gray-400 hover:text-indigo-400">AI Assistant</a>
-                <a href="#contact" class="nav-link text-gray-400 hover:text-indigo-400">Contact</a>
+    <!-- Ambient Background Orbs -->
+    <div class="fixed top-[-10%] left-[-10%] w-[450px] h-[450px] bg-indigo-600/15 rounded-full blur-[130px] pointer-events-none orb-glow"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[450px] h-[450px] bg-cyan-500/15 rounded-full blur-[130px] pointer-events-none orb-glow"></div>
+
+    <!-- Navigation -->
+    <header class="fixed top-0 w-full z-50 border-b border-slate-800/80 bg-slate-950/75 backdrop-blur-xl">
+        <nav class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="font-display text-xl font-bold tracking-wider text-white flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_10px_#22d3ee]"></span>
+                ASMIT<span class="text-cyan-400">.DEV</span>
+            </a>
+
+            <div class="hidden md:flex items-center space-x-7 text-sm font-medium text-slate-400">
+                <a href="#about" class="hover:text-cyan-400 transition">About</a>
+                <a href="#skills" class="hover:text-cyan-400 transition">Stack</a>
+                <a href="#projects" class="hover:text-cyan-400 transition">Projects</a>
+                <a href="#journey" class="hover:text-cyan-400 transition">Journey & CV</a>
+                <a href="#ai-assistant" class="text-cyan-400 hover:text-cyan-300 transition flex items-center gap-1.5 font-mono text-xs border border-cyan-500/30 bg-cyan-500/10 px-3 py-1.5 rounded-full">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                    NVIDIA AI
+                </a>
+                <a href="#contact" class="hover:text-cyan-400 transition">Contact</a>
             </div>
-            <button id="mobile-menu-button" class="md:hidden text-gray-400 hover:text-indigo-400 focus:outline-none">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+
+            <button id="mobile-menu-button" class="md:hidden text-slate-300 hover:text-cyan-400 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
                 </svg>
             </button>
         </nav>
-        <div id="mobile-menu" class="hidden md:hidden bg-gray-800 shadow-lg">
-            <a href="#about" class="block py-2 px-6 text-gray-400 hover:bg-gray-700">About</a>
-            <a href="#skills" class="block py-2 px-6 text-gray-400 hover:bg-gray-700">Skills</a>
-            <a href="#projects" class="block py-2 px-6 text-gray-400 hover:bg-gray-700">Projects</a>
-            <a href="#exploring-journey" class="block py-2 px-6 text-gray-400 hover:bg-gray-700">Journey</a>
-            <a href="#cv" class="block py-2 px-6 text-gray-400 hover:bg-gray-700">CV</a>
-            <a href="#ai-assistant" class="block py-2 px-6 text-gray-400 hover:bg-gray-700">AI Assistant</a>
-            <a href="#contact" class="block py-2 px-6 text-gray-400 hover:bg-gray-700">Contact</a>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-950/95 border-b border-slate-800 px-6 py-4 space-y-3 text-sm">
+            <a href="#about" class="block text-slate-300 hover:text-cyan-400">About</a>
+            <a href="#skills" class="block text-slate-300 hover:text-cyan-400">Stack</a>
+            <a href="#projects" class="block text-slate-300 hover:text-cyan-400">Projects</a>
+            <a href="#journey" class="block text-slate-300 hover:text-cyan-400">Journey & CV</a>
+            <a href="#ai-assistant" class="block text-cyan-400 font-mono">AI Assistant (NVIDIA NIM)</a>
+            <a href="#contact" class="block text-slate-300 hover:text-cyan-400">Contact</a>
         </div>
     </header>
 
-    <main class="mt-16">
+    <main class="pt-24">
 
-        <section id="home" class="py-20 text-center">
-            <div class="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between">
-                <div class="md:w-1/2 text-center md:text-left">
-                    <h1 class="text-4xl lg:text-6xl font-extrabold text-white leading-tight">
-                        Hi, I'm <span class="text-indigo-400">Asmit Singh</span>
+        <!-- Hero Section -->
+        <section id="home" class="py-20 md:py-28">
+            <div class="max-w-6xl mx-auto px-6 flex flex-col-reverse md:flex-row items-center justify-between gap-12">
+                <div class="md:w-3/5 text-center md:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 font-mono text-xs mb-6">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        B.Tech CSE '26 // Open to Global SWE & Full-Stack Roles
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-tight">
+                        Building Resilient <br>
+                        <span class="text-gradient">Full-Stack & AI Systems</span>
                     </h1>
-                    <p class="mt-4 text-xl text-gray-300">
-                        An aspiring Software Developer.
+
+                    <p class="mt-5 text-lg text-slate-400 max-w-2xl leading-relaxed">
+                        Hi, I'm <strong class="text-slate-200 font-semibold">Asmit Singh</strong>. I architect scalable backend engines, cloud-native web applications, and AI-integrated developer tools using Java, Python, TypeScript, and AWS.
                     </p>
+
                     <div class="mt-8 flex flex-wrap justify-center md:justify-start gap-4">
-                        <a href="#contact" class="bg-indigo-600 text-white font-semibold py-3 px-6 rounded-full shadow-lg hover:bg-indigo-700 transition duration-300">
-                            Get In Touch
+                        <a href="#ai-assistant" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-semibold shadow-lg shadow-cyan-500/20 hover:opacity-95 transition flex items-center gap-2">
+                            <span>Ask My NVIDIA AI</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                         </a>
-                        <a href="resume.pdf" download="resume.pdf" class="bg-gray-800 text-indigo-400 font-semibold py-3 px-6 rounded-full border border-indigo-600 hover:bg-gray-700 transition duration-300">
+                        <a href="resume.pdf" download="Asmit_Singh_Resume.pdf" class="px-6 py-3.5 rounded-xl glass-panel text-slate-200 font-semibold hover:text-cyan-300 transition">
                             Download Resume
                         </a>
+                        <a href="#contact" class="px-6 py-3.5 rounded-xl border border-slate-700 text-slate-300 font-semibold hover:border-slate-500 transition">
+                            Get In Touch
+                        </a>
                     </div>
                 </div>
-                <div class="md:w-1/2 mt-10 md:mt-0 flex justify-center">
-                    <img id="profile-picture" src="me.jpeg" alt="Asmit Singh" class="w-64 h-64 md:w-80 md:h-80 rounded-full object-cover shadow-2xl">
+
+                <!-- Futuristic Profile Frame -->
+                <div class="md:w-2/5 flex justify-center">
+                    <div class="relative group">
+                        <div class="absolute -inset-1.5 rounded-full bg-gradient-to-tr from-cyan-500 via-indigo-500 to-emerald-400 opacity-70 blur-md group-hover:opacity-100 transition duration-500"></div>
+                        <div class="relative w-64 h-64 md:w-76 md:h-76 rounded-full p-1.5 bg-slate-950">
+                            <img id="profile-picture" src="me.jpeg" alt="Asmit Singh" class="w-full h-full rounded-full object-cover">
+                        </div>
+                        <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 glass-panel px-4 py-1.5 rounded-full font-mono text-xs text-cyan-300 whitespace-nowrap">
+                            status: ready_to_deploy
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
+        <!-- About Section -->
         <section id="about" class="py-20">
-            <div class="container mx-auto px-6 text-center">
-                <h2 class="text-3xl lg:text-4xl font-bold text-gray-100 mb-4">About Me</h2>
-                <p class="text-lg text-gray-300 max-w-4xl mx-auto">
-                    I am a aspiring Software Developer with a strong foundation in software development and project handling. I am skilled in Python, Java, and DSA using C++. I have developed an AI-based "Visual Math Teacher" app and am actively working on real-world projects. I am seeking a software development internship to apply my skills and contribute to innovative solutions.
-                </p>
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="glass-panel rounded-2xl p-8 md:p-12">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-6">
+                        <div>
+                            <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">01 // Profile</span>
+                            <h2 class="font-display text-3xl font-bold text-white mt-1">Engineering Philosophy</h2>
+                        </div>
+                        <div class="flex gap-3 font-mono text-xs text-slate-400">
+                            <span class="px-3 py-1 rounded-md bg-slate-900 border border-slate-800">ITS Engineering College '26</span>
+                            <span class="px-3 py-1 rounded-md bg-slate-900 border border-slate-800">India &rarr; Global</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 text-lg leading-relaxed">
+                        I am a Computer Science & Engineering graduate (B.Tech, 2022–2026) focused on clean architecture, high-throughput backend systems, and practical AI integration. From building a <span class="text-cyan-300">Java 21 & Spring Boot carbon accounting engine</span> to evolving a full-scale <span class="text-indigo-300">Smart Pharmacy Management System</span> with PostgreSQL, Prisma, and AWS, I enjoy taking software from database schema design to cloud deployment.
+                    </p>
+                </div>
             </div>
         </section>
 
-        <section id="skills" class="py-20 bg-gray-800">
-            <div class="container mx-auto px-6">
-                <h2 class="text-3xl lg:text-4xl font-bold text-gray-100 mb-12 text-center">My Technical Toolbox</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <div class="card p-8">
-                        <h3 class="text-2xl font-semibold text-gray-100 mb-6">Languages & Databases</h3>
-                        <div class="space-y-6">
-                            <div class="skill-item transform transition-transform hover:scale-105">
-                                <div class="flex items-center justify-between mb-2">
-                                    <span class="font-semibold text-gray-200">Python</span>
-                                    <span class="text-sm text-gray-400">90%</span>
-                                </div>
-                                <div class="skill-bar-container"><div class="skill-bar" data-width="90%"></div></div>
+        <!-- Skills Section -->
+        <section id="skills" class="py-20">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="text-center mb-14">
+                    <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">02 // Capabilities</span>
+                    <h2 class="font-display text-3xl lg:text-4xl font-bold text-white mt-1">Technical Arsenal</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Core Languages -->
+                    <div class="glass-panel rounded-2xl p-7">
+                        <h3 class="font-display text-xl font-bold text-white mb-6 flex items-center gap-2">
+                            <span class="text-cyan-400 font-mono">&lt;/&gt;</span> Languages & DSA
+                        </h3>
+                        <div class="space-y-5">
+                            <div>
+                                <div class="flex justify-between text-sm mb-1.5"><span class="font-medium text-slate-200">C++ (Data Structures & Algorithms)</span><span class="font-mono text-cyan-400">95%</span></div>
+                                <div class="skill-track"><div class="skill-fill" data-width="95%"></div></div>
                             </div>
-                            <div class="skill-item transform transition-transform hover:scale-105">
-                                <div class="flex items-center justify-between mb-2">
-                                    <span class="font-semibold text-gray-200">Java</span>
-                                    <span class="text-sm text-gray-400">85%</span>
-                                </div>
-                                <div class="skill-bar-container"><div class="skill-bar" data-width="85%"></div></div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1.5"><span class="font-medium text-slate-200">Python</span><span class="font-mono text-cyan-400">90%</span></div>
+                                <div class="skill-track"><div class="skill-fill" data-width="90%"></div></div>
                             </div>
-                            <div class="skill-item transform transition-transform hover:scale-105">
-                                <div class="flex items-center justify-between mb-2">
-                                    <span class="font-semibold text-gray-200">C++ (DSA)</span>
-                                    <span class="text-sm text-gray-400">95%</span>
-                                </div>
-                                <div class="skill-bar-container"><div class="skill-bar" data-width="95%"></div></div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1.5"><span class="font-medium text-slate-200">Java (Java 21 / OOP)</span><span class="font-mono text-cyan-400">85%</span></div>
+                                <div class="skill-track"><div class="skill-fill" data-width="85%"></div></div>
                             </div>
-                            <div class="skill-item transform transition-transform hover:scale-105">
-                                <div class="flex items-center justify-between mb-2">
-                                    <span class="font-semibold text-gray-200">JavaScript</span>
-                                    <span class="text-sm text-gray-400">75%</span>
-                                </div>
-                                <div class="skill-bar-container"><div class="skill-bar" data-width="75%"></div></div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1.5"><span class="font-medium text-slate-200">TypeScript & JavaScript</span><span class="font-mono text-cyan-400">82%</span></div>
+                                <div class="skill-track"><div class="skill-fill" data-width="82%"></div></div>
                             </div>
                         </div>
                     </div>
-                    <div class="card p-8">
-                        <h3 class="text-2xl font-semibold text-gray-100 mb-6">Frameworks & Tools</h3>
-                        <div class="space-y-6">
-                            <div class="skill-item transform transition-transform hover:scale-105">
-                                <div class="flex items-center justify-between mb-2">
-                                    <span class="font-semibold text-gray-200">AI/ML</span>
-                                    <span class="text-sm text-gray-400">80%</span>
-                                </div>
-                                <div class="skill-bar-container"><div class="skill-bar" data-width="80%"></div></div>
+
+                    <!-- Full-Stack & Cloud -->
+                    <div class="glass-panel rounded-2xl p-7">
+                        <h3 class="font-display text-xl font-bold text-white mb-6 flex items-center gap-2">
+                            <span class="text-indigo-400 font-mono">{ }</span> Frameworks & Cloud
+                        </h3>
+                        <div class="space-y-5">
+                            <div>
+                                <div class="flex justify-between text-sm mb-1.5"><span class="font-medium text-slate-200">React.js / Next.js / Tailwind</span><span class="font-mono text-indigo-400">82%</span></div>
+                                <div class="skill-track"><div class="skill-fill" data-width="82%"></div></div>
                             </div>
-                             <div class="skill-item transform transition-transform hover:scale-105">
-                                <div class="flex items-center justify-between mb-2">
-                                    <span class="font-semibold text-gray-200">Web Services & APIs</span>
-                                    <span class="text-sm text-gray-400">70%</span>
-                                </div>
-                                <div class="skill-bar-container"><div class="skill-bar" data-width="70%"></div></div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1.5"><span class="font-medium text-slate-200">Node.js / Express / Spring Boot</span><span class="font-mono text-indigo-400">80%</span></div>
+                                <div class="skill-track"><div class="skill-fill" data-width="80%"></div></div>
                             </div>
-                            <div class="skill-item transform transition-transform hover:scale-105">
-                                <div class="flex items-center justify-between mb-2">
-                                    <span class="font-semibold text-gray-200">Git & GitHub</span>
-                                    <span class="text-sm text-gray-400">85%</span>
-                                </div>
-                                <div class="skill-bar-container"><div class="skill-bar" data-width="85%"></div></div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1.5"><span class="font-medium text-slate-200">PostgreSQL / MySQL / Prisma</span><span class="font-mono text-indigo-400">84%</span></div>
+                                <div class="skill-track"><div class="skill-fill" data-width="84%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1.5"><span class="font-medium text-slate-200">AWS / Docker / GitHub Actions</span><span class="font-mono text-indigo-400">78%</span></div>
+                                <div class="skill-track"><div class="skill-fill" data-width="78%"></div></div>
                             </div>
                         </div>
                     </div>
-                    <div class="card p-8">
-                        <h3 class="text-2xl font-semibold text-gray-100 mb-6">Professional Skills</h3>
-                        <ul class="space-y-4 text-gray-300">
-                           <li class="flex items-center gap-3 transform transition-transform hover:scale-105"><svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><span>Problem-Solving</span></li>
-                           <li class="flex items-center gap-3 transform transition-transform hover:scale-105"><svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><span>Project Management</span></li>
-                           <li class="flex items-center gap-3 transform transition-transform hover:scale-105"><svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><span>Leadership & Teamwork</span></li>
-                           <li class="flex items-center gap-3 transform transition-transform hover:scale-105"><svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><span>Effective Communication</span></li>
-                           <li class="flex items-center gap-3 transform transition-transform hover:scale-105"><svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><span>Critical Thinking</span></li>
+
+                    <!-- AI & Engineering Execution -->
+                    <div class="glass-panel rounded-2xl p-7">
+                        <h3 class="font-display text-xl font-bold text-white mb-6 flex items-center gap-2">
+                            <span class="text-emerald-400 font-mono">AI</span> AI & Execution
+                        </h3>
+                        <ul class="space-y-3.5 text-sm text-slate-300">
+                            <li class="flex items-center gap-3">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                <span>LLM Integration & NVIDIA NIM APIs</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                <span>RESTful API Architecture & Auth</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                <span>OCR & Applied Machine Learning</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                                <span>End-to-End Project Ownership</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                                <span>Cross-Functional Team Leadership</span>
+                            </li>
                         </ul>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- Projects Section -->
         <section id="projects" class="py-20">
-            <div class="container mx-auto px-6">
-                <h2 class="text-3xl lg:text-4xl font-bold text-gray-100 mb-12 text-center">Projects</h2>
-                
-                <h3 class="text-2xl font-bold text-indigo-400 mb-6">Major Project</h3>
-                <div class="card overflow-hidden mb-12 bg-gray-700 border border-indigo-500 shadow-lg">
-                    <div class="p-8">
-                        <h3 class="text-3xl font-semibold text-white mb-2">Smart Pharmacy Management System</h3>
-                        <p class="text-gray-300 mb-4">
-                            A modern system designed to streamline pharmacy operations, including inventory management, prescription tracking, and sales analytics. This project showcases proficiency in backend development, database management, and building intuitive user interfaces. <strong class="text-indigo-300">I am also working on this project.</strong>
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="text-center mb-14">
+                    <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">03 // Featured Builds</span>
+                    <h2 class="font-display text-3xl lg:text-4xl font-bold text-white mt-1">Engineering Projects</h2>
+                </div>
+
+                <!-- Flagship Project -->
+                <div class="glass-panel rounded-2xl p-8 md:p-10 mb-10 border-cyan-500/30 relative overflow-hidden">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+                        <span class="font-mono text-xs px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+                            FLAGSHIP ARCHITECTURE // ACTIVE EVOLUTION
+                        </span>
+                        <span class="font-mono text-xs text-slate-400">Full-Stack & Database Systems</span>
+                    </div>
+
+                    <h3 class="font-display text-2xl md:text-3xl font-bold text-white mb-3">
+                        Smart Pharmacy Management System
+                    </h3>
+
+                    <p class="text-slate-300 leading-relaxed mb-6 max-w-4xl">
+                        Originally built as my B.Tech graduation capstone and continuously upgraded with modern full-stack architecture. Designed to digitize pharmacy inventory, batch/expiry tracking, supplier records, prescription workflows, and real-time sales analytics.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2 font-mono text-xs mb-6">
+                        <span class="px-3 py-1 rounded-md bg-slate-900 text-cyan-300 border border-slate-800">React.js</span>
+                        <span class="px-3 py-1 rounded-md bg-slate-900 text-cyan-300 border border-slate-800">Node.js</span>
+                        <span class="px-3 py-1 rounded-md bg-slate-900 text-indigo-300 border border-slate-800">PostgreSQL / MySQL</span>
+                        <span class="px-3 py-1 rounded-md bg-slate-900 text-indigo-300 border border-slate-800">Prisma ORM</span>
+                        <span class="px-3 py-1 rounded-md bg-slate-900 text-emerald-300 border border-slate-800">AWS</span>
+                    </div>
+
+                    <div class="inline-flex items-center gap-2 text-xs font-mono text-amber-300 bg-amber-500/10 border border-amber-500/20 px-4 py-2 rounded-lg">
+                        <span>⚡ Currently refactoring into a multi-tenant production SaaS architecture</span>
+                    </div>
+                </div>
+
+                <!-- Project Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Carbon Accounting Engine -->
+                    <div class="glass-panel rounded-2xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="font-mono text-xs text-emerald-400">BACKEND ENGINE</span>
+                                <a href="https://github.com/asmit4e" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white text-xs font-mono">GitHub &nearr;</a>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-white mb-2">Carbon Accounting Engine</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                                Enterprise-grade backend service engineered in Java 21 and Spring Boot for calculating, tracking, and auditing operational carbon emissions across organizational activities.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 font-mono text-xs">
+                            <span class="px-2.5 py-1 rounded bg-slate-900 text-slate-300">Java 21</span>
+                            <span class="px-2.5 py-1 rounded bg-slate-900 text-slate-300">Spring Boot</span>
+                            <span class="px-2.5 py-1 rounded bg-slate-900 text-slate-300">REST API</span>
+                        </div>
+                    </div>
+
+                    <!-- Pulse AI News -->
+                    <div class="glass-panel rounded-2xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="font-mono text-xs text-cyan-400">AI AGGREGATOR</span>
+                                <a href="https://github.com/asmit4e" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white text-xs font-mono">GitHub &nearr;</a>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-white mb-2">Pulse — AI News Platform</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                                Real-time news intelligence app aggregating articles via REST APIs and running LLM pipelines for instant summarization, topic tagging, and sentiment scoring.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 font-mono text-xs">
+                            <span class="px-2.5 py-1 rounded bg-slate-900 text-slate-300">Python</span>
+                            <span class="px-2.5 py-1 rounded bg-slate-900 text-slate-300">JavaScript</span>
+                            <span class="px-2.5 py-1 rounded bg-slate-900 text-slate-300">AI APIs</span>
+                        </div>
+                    </div>
+
+                    <!-- Visual Math Teacher -->
+                    <div class="glass-panel rounded-2xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="font-mono text-xs text-indigo-400">COMPUTER VISION & ML</span>
+                                <div class="space-x-3 font-mono text-xs">
+                                    <a href="https://asmit4e.github.io/Visual-Math-Teacher/" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">Live &nearr;</a>
+                                    <a href="https://github.com/asmit4e/Visual-Math-Teacher" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white">Code &nearr;</a>
+                                </div>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-white mb-2">Visual Math Teacher</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                                Interactive problem-solving assistant that parses printed and handwritten equations using OCR and machine learning models to provide step-by-step explanations.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 font-mono text-xs">
+                            <span class="px-2.5 py-1 rounded bg-slate-900 text-slate-300">Python</span>
+                            <span class="px-2.5 py-1 rounded bg-slate-900 text-slate-300">OCR</span>
+                            <span class="px-2.5 py-1 rounded bg-slate-900 text-slate-300">ML Models</span>
+                        </div>
+                    </div>
+
+                    <!-- Social Link Hub -->
+                    <div class="glass-panel rounded-2xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="font-mono text-xs text-purple-400">WEB IDENTITY</span>
+                                <div class="space-x-3 font-mono text-xs">
+                                    <a href="https://asmit4e.github.io/social-media-hub/" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">Live &nearr;</a>
+                                    <a href="https://github.com/asmit4e/social-media-hub" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white">Code &nearr;</a>
+                                </div>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-white mb-2">Social Link Hub</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                                Lightweight, fast-loading digital identity hub consolidating developer profiles, live deployments, and direct contact endpoints.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 font-mono text-xs">
+                            <span class="px-2.5 py-1 rounded bg-slate-900 text-slate-300">HTML5</span>
+                            <span class="px-2.5 py-1 rounded bg-slate-900 text-slate-300">CSS3</span>
+                            <span class="px-2.5 py-1 rounded bg-slate-900 text-slate-300">JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Journey & CV Split Section -->
+        <section id="journey" class="py-16">
+            <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="glass-panel rounded-2xl p-8 flex flex-col justify-between">
+                    <div>
+                        <span class="font-mono text-xs text-cyan-400">CHRONICLE</span>
+                        <h3 class="font-display text-2xl font-bold text-white mt-1 mb-3">My Exploring Journey</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            An interactive timeline documenting my technical experiments, hackathons, IEEE volunteering, and continuous engineering milestones.
                         </p>
-                        <div class="flex flex-wrap gap-2 text-sm text-gray-400 mb-6">
-                            <span class="bg-gray-600 px-3 py-1 rounded-full">Inventory Management</span>
-                            <span class="bg-gray-600 px-3 py-1 rounded-full">Database Management</span>
-                            <span class="bg-gray-600 px-3 py-1 rounded-full">Sales Analytics</span>
-                            <span class="bg-gray-600 px-3 py-1 rounded-full">Backend Development</span>
-                        </div>
-                        <div class="flex space-x-4">
-                            <span class="bg-gray-600 text-gray-400 font-semibold py-2 px-5 rounded-full cursor-not-allowed">
-                                The Smart Pharmacy Management System was originally developed and completed as my graduation major project. After graduation, I decided to continue improving the software by introducing new features, modern development practices, and architectural enhancements. My goal is to evolve it into a robust, real-world pharmacy management solution.
-                            </span>
-                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <a href="https://asmit4e.github.io/Exploring-journey/" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-semibold text-sm hover:bg-cyan-500/30 transition">
+                            Launch Journey &nearr;
+                        </a>
+                        <a href="https://github.com/asmit4e/Exploring-journey" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-slate-900 text-slate-300 border border-slate-700 font-semibold text-sm hover:border-slate-500 transition">
+                            Source
+                        </a>
                     </div>
                 </div>
 
-                <h3 class="text-2xl font-bold text-indigo-400 mb-6">Mini Projects</h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    
-                    <div class="card overflow-hidden">
-                        <div class="p-8">
-                            <h3 class="text-2xl font-semibold text-gray-100 mb-2">Pulse - AI News Platform</h3>
-                            <p class="text-gray-300 mb-4">
-                                A real-time news aggregation web app that fetches articles via external REST APIs and integrates third-party AI to generate summaries, categorize topics, and analyze sentiment.
-                            </p>
-                            <div class="flex flex-wrap gap-2 text-sm text-gray-400 mb-4">
-                                <span class="bg-gray-700 px-3 py-1 rounded-full">Python</span>
-                                <span class="bg-gray-700 px-3 py-1 rounded-full">REST APIs</span>
-                                <span class="bg-gray-700 px-3 py-1 rounded-full">JavaScript</span>
-                                <span class="bg-gray-700 px-3 py-1 rounded-full">HTML/CSS</span>
-                            </div>
-                            <div class="flex space-x-4">
-                                <a href="https://github.com/asmit4e" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:underline font-semibold">
-                                    GitHub
-                                </a>
-                            </div>
-                        </div>
+                <div class="glass-panel rounded-2xl p-8 flex flex-col justify-between">
+                    <div>
+                        <span class="font-mono text-xs text-indigo-400">CREDENTIALS</span>
+                        <h3 class="font-display text-2xl font-bold text-white mt-1 mb-3">Curriculum Vitae</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Access my full academic transcript, technical certifications, DSA training history, and detailed software project breakdown.
+                        </p>
                     </div>
-
-                    <div class="card overflow-hidden">
-                        <div class="p-8">
-                            <h3 class="text-2xl font-semibold text-gray-100 mb-2">Visual Math Teacher</h3>
-                            <p class="text-gray-300 mb-4">
-                                An AI-based solution that helps users solve mathematical problems by scanning printed or handwritten questions using OCR and ML models.
-                            </p>
-                            <div class="flex flex-wrap gap-2 text-sm text-gray-400 mb-4">
-                                <span class="bg-gray-700 px-3 py-1 rounded-full">AI/ML</span>
-                                <span class="bg-gray-700 px-3 py-1 rounded-full">OCR</span>
-                            </div>
-                            <div class="flex space-x-4">
-                                <a href="https://asmit4e.github.io/Visual-Math-Teacher/" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:underline font-semibold">
-                                    Live Demo
-                                </a>
-                                <a href="https://github.com/asmit4e/Visual-Math-Teacher" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:underline font-semibold">
-                                    GitHub
-                                </a>
-                            </div>
-                        </div>
+                    <div class="flex gap-3">
+                        <a href="https://asmit4e.github.io/CV/" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold text-sm hover:bg-indigo-500 transition">
+                            Interactive Web CV &nearr;
+                        </a>
+                        <a href="resume.pdf" download="Asmit_Singh_Resume.pdf" class="px-5 py-2.5 rounded-xl bg-slate-900 text-slate-300 border border-slate-700 font-semibold text-sm hover:border-slate-500 transition">
+                            PDF Copy
+                        </a>
                     </div>
-                    
-                    <div class="card overflow-hidden">
-                        <div class="p-8">
-                            <h3 class="text-2xl font-semibold text-gray-100 mb-2">Social Link Hub</h3>
-                            <p class="text-gray-300 mb-4">
-                                A clean, single-page application designed to consolidate and showcase all my social and professional links in one place.
-                            </p>
-                            <div class="flex flex-wrap gap-2 text-sm text-gray-400 mb-4">
-                                <span class="bg-gray-700 px-3 py-1 rounded-full">Web Development</span>
-                                <span class="bg-gray-700 px-3 py-1 rounded-full">HTML</span>
-                                <span class="bg-gray-700 px-3 py-1 rounded-full">CSS</span>
-                                <span class="bg-gray-700 px-3 py-1 rounded-full">JavaScript</span>
-                            </div>
-                            <div class="flex space-x-4">
-                                <a href="https://asmit4e.github.io/social-media-hub/" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:underline font-semibold">
-                                    Live Demo
-                                </a>
-                                <a href="https://github.com/asmit4e/social-media-hub" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:underline font-semibold">
-                                    GitHub
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
                 </div>
             </div>
         </section>
 
-        <section id="exploring-journey" class="py-20 bg-gray-800">
-            <div class="container mx-auto px-6 text-center">
-                <h2 class="text-3xl lg:text-4xl font-bold text-gray-100 mb-4">My Exploring Journey</h2>
-                <div class="card p-8 max-w-4xl mx-auto">
-                    <p class="text-lg text-gray-300 mb-4">
-                        This website documents my personal journey and showcases my creative projects and explorations. It's a testament to my passion for continuous learning and development.
+        <!-- NVIDIA NIM AI Interview Assistant -->
+        <section id="ai-assistant" class="py-20">
+            <div class="max-w-4xl mx-auto px-6">
+                <div class="text-center mb-10">
+                    <span class="font-mono text-xs uppercase tracking-widest text-emerald-400">04 // Interactive Agent</span>
+                    <h2 class="font-display text-3xl lg:text-4xl font-bold text-white mt-1">AI Portfolio Concierge</h2>
+                    <p class="text-slate-400 text-sm mt-2">
+                        Powered by <span class="text-emerald-400 font-mono">NVIDIA NIM (meta/llama-3.3-70b-instruct)</span>. Ask about my architecture choices, stack, or availability.
                     </p>
-                    <div class="flex justify-center space-x-4">
-                        <a href="https://asmit4e.github.io/Exploring-journey/" target="_blank" rel="noopener noreferrer" class="bg-indigo-600 text-white font-semibold py-3 px-6 rounded-full shadow-lg hover:bg-indigo-700 transition duration-300">
-                            View Website
-                        </a>
-                        <a href="https://github.com/asmit4e/Exploring-journey" target="_blank" rel="noopener noreferrer" class="bg-white text-indigo-600 font-semibold py-3 px-6 rounded-full border border-indigo-600 hover:bg-indigo-50 transition duration-300">
-                            GitHub Repo
-                        </a>
-                    </div>
                 </div>
-            </div>
-        </section>
 
-        <section id="cv" class="py-20">
-            <div class="container mx-auto px-6 text-center">
-                <h2 class="text-3xl lg:text-4xl font-bold text-gray-100 mb-4">My CV</h2>
-                <div class="card p-8 max-w-4xl mx-auto">
-                    <p class="text-lg text-gray-300 mb-4">
-                        For a more detailed overview of my academic and professional background, please view my full Curriculum Vitae.
-                    </p>
-                    <div class="flex justify-center space-x-4">
-                        <a href="https://asmit4e.github.io/CV/" target="_blank" rel="noopener noreferrer" class="bg-indigo-600 text-white font-semibold py-3 px-6 rounded-full shadow-lg hover:bg-indigo-700 transition duration-300">
-                            View CV
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="ai-assistant" class="py-20 bg-gray-800">
-            <div class="container mx-auto px-6">
-                <h2 class="text-3xl lg:text-4xl font-bold text-gray-100 mb-12 text-center">✨ AI Interview Assistant ✨</h2>
-                <div class="card p-8 max-w-2xl mx-auto">
-                    
-                    <div id="chat-container">
+                <div class="glass-panel rounded-2xl overflow-hidden border-slate-700/80 shadow-2xl">
+                    <!-- Terminal Top Bar -->
+                    <div class="bg-slate-900/90 px-5 py-3 border-b border-slate-800 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                            <span class="ml-2 font-mono text-xs text-slate-400">asmit-agent@nvidia-nim:~</span>
                         </div>
-                    <div class="mt-4 flex space-x-2">
-                        <input type="text" id="chat-input" class="flex-grow p-3 rounded-full bg-gray-700 text-white border-0 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition duration-300" placeholder="Ask a question..." />
-                        <button id="send-button" class="bg-indigo-600 text-white p-3 rounded-full shadow-lg hover:bg-indigo-700 transition duration-300">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        <span id="api-status-badge" class="font-mono text-[11px] px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                            MODEL: LLAMA-3.3-70B
+                        </span>
+                    </div>
+
+                    <!-- Chat Messages -->
+                    <div id="chat-container" class="h-[380px] overflow-y-auto p-6 space-y-4 bg-slate-950/60"></div>
+
+                    <!-- Quick Prompt Suggestions -->
+                    <div class="px-5 py-2.5 bg-slate-900/50 border-t border-slate-800/80 flex flex-wrap gap-2">
+                        <button type="button" class="quick-prompt text-xs font-mono px-3 py-1 rounded-full bg-slate-800/90 text-slate-300 hover:bg-cyan-500/20 hover:text-cyan-300 border border-slate-700 transition">
+                            Summarize Asmit's tech stack
+                        </button>
+                        <button type="button" class="quick-prompt text-xs font-mono px-3 py-1 rounded-full bg-slate-800/90 text-slate-300 hover:bg-cyan-500/20 hover:text-cyan-300 border border-slate-700 transition">
+                            Tell me about Smart Pharmacy System
+                        </button>
+                        <button type="button" class="quick-prompt text-xs font-mono px-3 py-1 rounded-full bg-slate-800/90 text-slate-300 hover:bg-cyan-500/20 hover:text-cyan-300 border border-slate-700 transition">
+                            Is he open to relocation?
+                        </button>
+                    </div>
+
+                    <!-- Input Form -->
+                    <div class="p-4 bg-slate-900/90 border-t border-slate-800 flex gap-3">
+                        <input type="text" id="chat-input" class="flex-grow px-4 py-3 rounded-xl bg-slate-950 text-slate-100 text-sm border border-slate-700 focus:outline-none focus:border-cyan-500 transition" placeholder="Ask a question about Asmit's projects, skills, or experience..." />
+                        <button id="send-button" class="px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-semibold text-sm hover:opacity-90 transition flex items-center gap-2">
+                            <span>Send</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                         </button>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- Contact Section -->
         <section id="contact" class="py-20">
-            <div class="container mx-auto px-6 text-center">
-                <h2 class="text-3xl lg:text-4xl font-bold text-gray-100 mb-4">Get In Touch</h2>
-                <p class="text-lg text-gray-300 max-w-2xl mx-auto mb-8">
-                    I am actively seeking software development internship opportunities. Feel free to connect with me!
-                </p>
-                <a href="mailto:asmit.singh.in@gmail.com" class="bg-indigo-600 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-indigo-700 transition duration-300">
-                    Email Me
-                </a>
-                <div class="mt-12 flex justify-center space-x-6">
-                    <a href="https://www.linkedin.com/in/asmit-s-795b97287?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="social-link text-gray-400 hover:text-indigo-400" title="LinkedIn">
-                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.765s.784-1.765 1.75-1.765 1.75.79 1.75 1.765-.783 1.765-1.75 1.765zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path>
-                        </svg>
+            <div class="max-w-4xl mx-auto px-6 text-center">
+                <div class="glass-panel rounded-2xl p-10 md:p-14">
+                    <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">05 // Connect</span>
+                    <h2 class="font-display text-3xl lg:text-4xl font-bold text-white mt-2 mb-4">Initiate Collaboration</h2>
+                    <p class="text-slate-400 max-w-xl mx-auto mb-8">
+                        Looking for a dedicated Software Engineer for full-stack, backend, or AI-enabled product teams? Let's talk.
+                    </p>
+
+                    <a href="mailto:asmit.singh.in@gmail.com" class="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-white text-slate-950 font-bold hover:bg-cyan-300 transition shadow-lg">
+                        <span>asmit.singh.in@gmail.com</span>
+                        <span>&nearr;</span>
                     </a>
-                    <a href="https://github.com/asmit4e" target="_blank" rel="noopener noreferrer" class="social-link text-gray-400 hover:text-indigo-400" title="GitHub">
-                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.304.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.465-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.046.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.771.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path>
-                        </svg>
-                    </a>
-                    <a href="https://x.com/sasmit959?t=6IfuQ7fWLkQz5T3KC2o7AA&s=09" target="_blank" rel="noopener noreferrer" class="social-link text-gray-400 hover:text-indigo-400" title="Twitter">
-                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.322 0-6.002 2.68-6.002 6 0 .471.055.932.164 1.373-4.99-.252-9.397-2.645-12.378-6.281-.516.886-.827 1.91-.827 3.111 0 2.204 1.185 4.154 2.977 5.292-.931-.028-1.808-.28-2.572-.711v.08c0 2.906 2.062 5.334 4.793 5.867-.498.138-1.025.212-1.564.212-.384 0-.756-.039-1.119-.106.764 2.388 2.977 4.136 5.602 4.187-2.051 1.608-4.634 2.585-7.409 2.585-.486 0-.965-.029-1.434-.085 2.641 1.701 5.762 2.691 9.066 2.691 10.865 0 16.84-8.999 16.84-16.84 0-.257-.006-.512-.019-.765z"></path>
-                        </svg>
-                    </a>
-                    <a href="https://asmit4e.github.io/Connect-Me./" target="_blank" rel="noopener noreferrer" class="social-link text-gray-400 hover:text-indigo-400" title="Connect-Me">
-                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.536a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
-                    </a>
+
+                    <div class="mt-10 flex justify-center gap-6 text-slate-400">
+                        <a href="https://www.linkedin.com/in/asmit-s-795b97287?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition" title="LinkedIn">
+                            <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.765s.784-1.765 1.75-1.765 1.75.79 1.75 1.765-.783 1.765-1.75 1.765zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        </a>
+                        <a href="https://github.com/asmit4e" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition" title="GitHub">
+                            <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.304.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.465-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.046.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.771.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                        </a>
+                        <a href="https://x.com/sasmit959?t=6IfuQ7fWLkQz5T3KC2o7AA&s=09" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition" title="X / Twitter">
+                            <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.322 0-6.002 2.68-6.002 6 0 .471.055.932.164 1.373-4.99-.252-9.397-2.645-12.378-6.281-.516.886-.827 1.91-.827 3.111 0 2.204 1.185 4.154 2.977 5.292-.931-.028-1.808-.28-2.572-.711v.08c0 2.906 2.062 5.334 4.793 5.867-.498.138-1.025.212-1.564.212-.384 0-.756-.039-1.119-.106.764 2.388 2.977 4.136 5.602 4.187-2.051 1.608-4.634 2.585-7.409 2.585-.486 0-.965-.029-1.434-.085 2.641 1.701 5.762 2.691 9.066 2.691 10.865 0 16.84-8.999 16.84-16.84 0-.257-.006-.512-.019-.765z"/></svg>
+                        </a>
+                        <a href="https://asmit4e.github.io/Connect-Me./" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition" title="Connect-Me">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.536a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <footer class="bg-gray-900 text-white py-6">
-            <div id="live-clock-footer" class="container mx-auto px-6 text-center text-gray-400">
-                </div>
-        </footer>
-
     </main>
 
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 py-8 text-center font-mono text-xs text-slate-500">
+        <div id="live-clock-footer" class="max-w-6xl mx-auto px-6"></div>
+    </footer>
+
     <script>
-        // Resume content for AI context
-        const resumeContent = `ASMIT SINGH
-Project Management Problem Solving Data Analysis
-8004413591 asmit.singh.in@gmail.com
- https://www.linkedin.com/in/asmit-s-795b97287?utm_source=share_via&utm_content=profile&utm_medium=member_android github.com/asmit4e Greater Noida
-Summary
-BTech Computer Science student with 4+ years of experience in software development and project handling. Skilled in Python, Java, and DSA using C++. Developed an Al-based "Visual Math Teacher" app to solve math problems by scanning questions. Completed structured DSA training and worked on real-world projects. Seeking a software development internship to apply my skills and contribute to innovative solutions.
-Projects
-Pulse - AI-Powered Real-Time News Platform
-Built a news aggregation web application fetching real-time articles via REST APIs. Integrated AI APIs for summaries, categorization, and sentiment analysis.
-Visual Math Teacher
-An Al-based solution that helps users solve mathematical problems by scanning printed or handwritten questions using OCR and ML models.
-Volunteering
-International Conference Institute of Electrical and Electronics Engineers
-Dec 2024
-Worked as a volunteer for communication and management roles during the conference.
-Training / Courses
-• DSA with C++
-C/C++
-Completed
-Completed
-Ongoing
-Al and ML
-Key Achievements
-• Effective Time Management - Balanced academic responsibilities with project deadlines to ensure timely and
-quality task completion.
-• Collaboration Performance Boost Encouraged cross-functional teamwork to improve efficiency and creative
-output.
-Skills
-Technical: Python, Java, JavaScript, C++, AI/ML, Web Services
-APIS
-Professional: Project Management, Leadership,
-Communication, Critical Thinking
-Interests
-Software Development, UI/UX Designing
-Strengths
-Problem-Solving Solving operational and engineering problems is the reason why I never give up on a project.
-Interpersonal Skills Good communication, active listening, and negotiation help me build respect among colleagues.
-Education
-Bachelor of Computer Science and Engineering
-ITS Engineering College, Greater Noida Affiliated to AKTU
-2022
-2026, Greater Noida
-High School: 74% Intermediate: 75%
-BTech (Current): 71%;
+        // =========================================================================
+        // NVIDIA NIM CONFIGURATION
+        // =========================================================================
+        // IMPORTANT: Because GitHub Pages is public & NVIDIA blocks direct browser
+        // CORS calls, deploy the Cloudflare Worker proxy (provided in setup guide)
+        // and paste its URL below. Your nvapi-... key stays safely on the Worker!
+        const NVIDIA_PROXY_URL = "YOUR_CLOUDFLARE_WORKER_URL_HERE"; 
+        const NVIDIA_MODEL = "meta/llama-3.3-70b-instruct";
 
-        window.addEventListener('DOMContentLoaded', () => {
-            // --- Live Clock in Footer ---
-            const clockElementFooter = document.getElementById('live-clock-footer');
-            function updateFooterClock() {
-                if (clockElementFooter) {
-                    const now = new Date();
-                    const timeString = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
-                    const dateString = now.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-                    clockElementFooter.textContent = `© ${now.getFullYear()} Asmit Singh | ${dateString} | ${timeString}`;
-                }
-            }
-            updateFooterClock();
-            setInterval(updateFooterClock, 1000);
-            
-            // --- Skill Bar Animation on Scroll ---
-            const skillsSection = document.querySelector('#skills');
-            const skillBars = document.querySelectorAll('.skill-bar');
-            const observer = new IntersectionObserver(entries => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        skillBars.forEach(bar => {
-                            bar.style.width = bar.dataset.width;
-                        });
-                        observer.unobserve(skillsSection);
-                    }
-                });
-            }, { threshold: 0.3 });
-            
-            if (skillsSection) {
-                observer.observe(skillsSection);
-            }
-        });
+        const SYSTEM_PROMPT = `You are the official AI Portfolio Concierge for Asmit Singh. Speak clearly, concisely, and professionally in third person ("Asmit...") or as his AI assistant.
 
+Candidate Profile:
+- Name: Asmit Singh
+- Education: Bachelor of Technology (B.Tech) in Computer Science & Engineering, ITS Engineering College, Greater Noida (2022–2026, graduated).
+- Target Roles: Entry-level Software Engineer, Full-Stack Developer, Backend Engineer (open to remote roles and relocation, including Europe—such as Germany, Poland, Sweden—and Japan).
+- Core Languages: C++ (strong DSA foundation), Python, Java (Java 21), TypeScript, JavaScript, SQL.
+- Frameworks & Cloud: React.js, Next.js, Node.js, Express, Spring Boot, PostgreSQL, MySQL, Prisma ORM, Docker, GitHub Actions, AWS.
+- Key Projects:
+  1. Smart Pharmacy Management System: Flagship B.Tech project currently being refactored into a production-ready platform for pharmacy inventory, batch tracking, prescriptions, and sales analytics using React, Node.js, PostgreSQL/MySQL, Prisma, and AWS.
+  2. Carbon Accounting Engine: Java 21 & Spring Boot backend service for organizational carbon footprint calculation and tracking.
+  3. Pulse — AI News Platform: Real-time news aggregator using Python, REST APIs, and AI for summarization and sentiment analysis.
+  4. Visual Math Teacher: Computer vision & OCR/ML web tool that scans printed or handwritten math problems and explains solutions.
+- Volunteering: IEEE International Conference (Dec 2024) — communication and event management.
+- Contact: asmit.singh.in@gmail.com | GitHub: github.com/asmit4e
 
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                const targetId = this.getAttribute('href');
-                if (targetId && targetId !== '#') {
-                    e.preventDefault();
-                    document.querySelector(targetId).scrollIntoView({
-                        behavior: 'smooth'
-                    });
+Guidelines:
+- Keep responses crisp (2–4 sentences unless asked for deep technical detail).
+- If asked unrelated trivia, answer briefly in 1 sentence and pivot back to Asmit's engineering work.`;
+
+        let conversationHistory = [
+            { role: "system", content: SYSTEM_PROMPT }
+        ];
+
+        // Live Clock
+        function updateFooterClock() {
+            const el = document.getElementById('live-clock-footer');
+            if (!el) return;
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+            const dateStr = now.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+            el.textContent = `© ${now.getFullYear()} ASMIT SINGH // ${dateStr.toUpperCase()} // ${timeStr}`;
+        }
+        updateFooterClock();
+        setInterval(updateFooterClock, 1000);
+
+        // Skill Bars Intersection Observer
+        const skillsSection = document.getElementById('skills');
+        const skillFills = document.querySelectorAll('.skill-fill');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    skillFills.forEach(bar => bar.style.width = bar.dataset.width);
+                    observer.unobserve(skillsSection);
                 }
             });
-        });
+        }, { threshold: 0.25 });
+        if (skillsSection) observer.observe(skillsSection);
 
-        // Mobile menu toggle
-        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-button');
         const mobileMenu = document.getElementById('mobile-menu');
-
-        mobileMenuButton.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
         });
 
-        // AI Interview Assistant Logic
+        // Chat UI Helpers
         const chatContainer = document.getElementById('chat-container');
         const chatInput = document.getElementById('chat-input');
         const sendButton = document.getElementById('send-button');
 
-        // Helper function to add messages to the chat
-        function addMessage(text, sender) {
-            const messageElement = document.createElement('div');
-            messageElement.classList.add('chat-message');
-            if (sender === 'user') {
-                messageElement.classList.add('user-message');
-            } else {
-                messageElement.classList.add('ai-message');
-            }
-            messageElement.innerText = text;
-            chatContainer.appendChild(messageElement);
+        function appendMessage(text, sender) {
+            const wrapper = document.createElement('div');
+            wrapper.className = sender === 'user' ? 'flex justify-end' : 'flex justify-start';
+
+            const bubble = document.createElement('div');
+            bubble.className = sender === 'user'
+                ? 'max-w-[80%] px-4 py-3 rounded-2xl rounded-br-sm bg-gradient-to-r from-cyan-600 to-indigo-600 text-white text-sm shadow-md'
+                : 'max-w-[85%] px-4 py-3 rounded-2xl rounded-bl-sm bg-slate-900 border border-slate-800 text-slate-200 text-sm leading-relaxed';
+
+            bubble.textContent = text;
+            wrapper.appendChild(bubble);
+            chatContainer.appendChild(wrapper);
             chatContainer.scrollTop = chatContainer.scrollHeight;
         }
-        
-        // Initial AI message
-        addMessage("Hello! I'm your AI Assistant. How can I help you?", 'ai');
 
+        appendMessage("System online. I'm Asmit's AI Concierge powered by NVIDIA Llama-3.3-70B. Ask me about his full-stack projects, Java/Python/TypeScript stack, or hiring availability.", 'ai');
 
-        async function sendMessage() {
-            const userMessage = chatInput.value.trim();
-            const lowerCaseUserMessage = userMessage.toLowerCase();
-            if (!userMessage) return;
+        // Quick Prompt Buttons
+        document.querySelectorAll('.quick-prompt').forEach(btn => {
+            btn.addEventListener('click', () => {
+                chatInput.value = btn.textContent.trim();
+                handleSendMessage();
+            });
+        });
 
-            addMessage(userMessage, 'user');
+        // Smart Local Fallback (if proxy URL isn't configured yet)
+        function getFallbackReply(query) {
+            const q = query.toLowerCase();
+            if (q.includes('stack') || q.includes('skill') || q.includes('tech')) {
+                return "Asmit's core stack includes C++ (DSA), Python, Java 21 (Spring Boot), and TypeScript/JavaScript (React, Next.js, Node.js), backed by PostgreSQL, Prisma, Docker, and AWS.";
+            }
+            if (q.includes('pharmacy')) {
+                return "The Smart Pharmacy Management System is Asmit's flagship full-stack application for inventory control, batch/expiry tracking, prescriptions, and sales analytics—built with React, Node.js, SQL/Prisma, and AWS.";
+            }
+            if (q.includes('relocat') || q.includes('hire') || q.includes('available') || q.includes('role')) {
+                return "Yes! Asmit graduated with his B.Tech in CSE (2026) and is actively open to full-time Software Engineer and Full-Stack roles—both remote and internationally across Europe and Japan.";
+            }
+            return "Proxy endpoint not connected yet—once you paste your Cloudflare Worker URL into NVIDIA_PROXY_URL, I will stream live responses from meta/llama-3.3-70b-instruct! Meanwhile, feel free to explore Asmit's projects above or email him at asmit.singh.in@gmail.com.";
+        }
+
+        async function handleSendMessage() {
+            const userText = chatInput.value.trim();
+            if (!userText) return;
+
+            appendMessage(userText, 'user');
             chatInput.value = '';
+            const lower = userText.toLowerCase();
 
-            // --- Intent Recognition for Site Navigation ---
-            if (lowerCaseUserMessage.includes('contact') || lowerCaseUserMessage.includes('email') || lowerCaseUserMessage.includes('get in touch')) {
-                addMessage("Sure, scrolling to the contact section for you.", 'ai');
-                document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' });
-                return; 
-            }
-            if (lowerCaseUserMessage.includes('project')) {
-                addMessage("Of course! Taking you to the projects section.", 'ai');
-                document.querySelector('#projects').scrollIntoView({ behavior: 'smooth' });
+            // Navigation Shortcuts
+            if (lower.includes('scroll to contact') || lower === 'contact') {
+                appendMessage("Navigating to Asmit's contact channels...", 'ai');
+                document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
                 return;
             }
-            if (lowerCaseUserMessage.includes('skill')) {
-                addMessage("Here are the skills. Let me know if you want to know more about a specific one.", 'ai');
-                document.querySelector('#skills').scrollIntoView({ behavior: 'smooth' });
-                return;
-            }
-             if (lowerCaseUserMessage.includes('about') || lowerCaseUserMessage.includes('who are you')) {
-                addMessage("Here's the about section.", 'ai');
-                document.querySelector('#about').scrollIntoView({ behavior: 'smooth' });
-                return;
-            }
-            if (lowerCaseUserMessage.includes('cv') || lowerCaseUserMessage.includes('curriculum vitae')) {
-                addMessage("Here's a link to the full CV.", 'ai');
-                document.querySelector('#cv').scrollIntoView({ behavior: 'smooth' });
+            if (lower.includes('show project') || lower === 'projects') {
+                appendMessage("Jumping to featured engineering builds...", 'ai');
+                document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
                 return;
             }
 
-
-            // Add loading indicator for API call
-            const loadingElement = document.createElement('div');
-            loadingElement.classList.add('ai-message', 'chat-message', 'flex', 'items-center', 'space-x-2');
-            loadingElement.innerHTML = `
-                <svg class="animate-spin h-5 w-5 text-indigo-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                </svg>
-                <span class="text-sm">Thinking...</span>
-            `;
-            chatContainer.appendChild(loadingElement);
+            // Loading Indicator
+            const loader = document.createElement('div');
+            loader.className = 'flex justify-start';
+            loader.innerHTML = `
+                <div class="px-4 py-3 rounded-2xl bg-slate-900 border border-slate-800 text-cyan-400 font-mono text-xs flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                    <span>Inferencing via NVIDIA NIM...</span>
+                </div>`;
+            chatContainer.appendChild(loader);
             chatContainer.scrollTop = chatContainer.scrollHeight;
+
+            // Check if proxy URL is set
+            if (!NVIDIA_PROXY_URL || NVIDIA_PROXY_URL === "YOUR_CLOUDFLARE_WORKER_URL_HERE") {
+                setTimeout(() => {
+                    chatContainer.removeChild(loader);
+                    appendMessage(getFallbackReply(userText), 'ai');
+                }, 450);
+                return;
+            }
+
+            conversationHistory.push({ role: "user", content: userText });
 
             try {
-                // Construct a more flexible and robust prompt for the AI
-                const prompt = `You are a helpful and professional AI assistant for Asmit Singh's personal portfolio website. Your main purpose is to answer questions about Asmit, his skills, and his projects. You should use the information provided below as context.
-
-If a question is a simple greeting (like "hello" or "hi"), respond warmly and professionally.
-If a question is about Asmit's skills, projects, education, or experience, provide a detailed and accurate response based on the provided data.
-If a question is a general, real-world query (e.g., "What is the capital of France?"), you can answer it accurately and concisely, but avoid long, detailed explanations. After answering, gently steer the conversation back to the portfolio by suggesting the user ask about Asmit's work.
-If you are asked a question that you cannot answer or that is beyond your scope, you can politely say "I can only provide information about Asmit's portfolio and related topics, but I can't answer that. Perhaps you could ask me about one of his projects?"
-
-Asmit's Information:
-- **Name:** Asmit Singh
-- **Education:** BTech Computer Science from ITS Engineering College, Greater Noida (2022-2026)
-- **Technical Skills:** Python, Java, C++ (DSA), JavaScript, AI/ML, Web Services & APIs, Git & GitHub.
-- **Professional Skills:** Problem-Solving, Project Management, Leadership & Teamwork, Communication, Critical Thinking.
-- **Projects:**
-    - **Smart Pharmacy Management System:** A major, ongoing project focusing on backend development, database management, and sales analytics.
-    - **Pulse:** An AI-powered real-time news aggregation web application that uses REST APIs and AI for article summaries, topic categorization, and sentiment analysis.
-    - **Visual Math Teacher:** An AI-based solution using OCR and ML to solve math problems from images.
-    - **Social Link Hub:** A single-page web app to consolidate social and professional links.
-- **Contact:** asmit.singh.in@gmail.com
-- **Resume:** The full resume is available, but you should summarize the key points from the list above.
-
-User's Question:
-"${userMessage}"
-                
-Your Answer:`;
-
-                const payload = { contents: [{ role: "user", parts: [{ text: prompt }] }] };
-                const apiKey = "";
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
-                
-                const response = await fetch(apiUrl, {
+                const response = await fetch(NVIDIA_PROXY_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
+                    body: JSON.stringify({
+                        model: NVIDIA_MODEL,
+                        messages: conversationHistory,
+                        temperature: 0.2,
+                        top_p: 0.7,
+                        max_tokens: 512
+                    })
                 });
 
-                const result = await response.json();
-                
-                chatContainer.removeChild(loadingElement);
+                const data = await response.json();
+                chatContainer.removeChild(loader);
 
-                if (result.candidates && result.candidates.length > 0 &&
-                    result.candidates[0].content && result.candidates[0].content.parts &&
-                    result.candidates[0].content.parts.length > 0) {
-                    const aiAnswer = result.candidates[0].content.parts[0].text;
-                    addMessage(aiAnswer, 'ai');
+                const reply = data?.choices?.[0]?.message?.content;
+                if (reply) {
+                    conversationHistory.push({ role: "assistant", content: reply });
+                    appendMessage(reply, 'ai');
                 } else {
-                    addMessage("Error: I couldn't generate a response. Please try again.", 'ai');
+                    appendMessage("NVIDIA NIM returned an unexpected payload. Check your Worker logs or API key quota.", 'ai');
                 }
-            } catch (error) {
-                chatContainer.removeChild(loadingElement);
-                console.error("Error calling Gemini API:", error);
-                addMessage("Error: Could not connect to the API. Please check your network connection.", 'ai');
+            } catch (err) {
+                chatContainer.removeChild(loader);
+                console.error("NVIDIA NIM Proxy Error:", err);
+                appendMessage("Connection error reaching the AI proxy. Please verify your Worker URL and network.", 'ai');
             }
-            chatContainer.scrollTop = chatContainer.scrollHeight;
         }
 
-        sendButton.addEventListener('click', sendMessage);
+        sendButton.addEventListener('click', handleSendMessage);
         chatInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
-                sendMessage();
-            }
+            if (e.key === 'Enter') handleSendMessage();
         });
     </script>
 </body>
